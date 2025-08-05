@@ -1,0 +1,14 @@
+import "@/ui/assets/main.css";
+
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+
+import App from "./App.vue";
+import router from "./router";
+import { can } from "./shared/directives";
+
+const app = createApp(App);
+app.directive('can', can);
+app.use(createPinia());
+app.use(router);
+app.mount('#app');
